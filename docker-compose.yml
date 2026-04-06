@@ -1,0 +1,41 @@
+version: '3'
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "8080:8080"
+    networks:
+      - topology
+
+  node1:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    depends_on:
+      - server
+    networks:
+      - topology
+
+  node2:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    depends_on:
+      - server
+    networks:
+      - topology
+
+  node3:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    depends_on:
+      - server
+    networks:
+      - topology
+
+networks:
+  topology:
