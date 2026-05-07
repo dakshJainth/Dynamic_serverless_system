@@ -1,41 +1,140 @@
-version: '3'
-
 services:
-  server:
+  backend:
     build:
-      context: .
-      dockerfile: Dockerfile.server
+      context: ./backend
+    container_name: dstms-backend
+    environment:
+      PORT: 8080
+      HEARTBEAT_TIMEOUT_MS: 15000
+      MESSAGE_HOP_DELAY_MS: 450
     ports:
       - "8080:8080"
     networks:
-      - topology
+      - dstms
 
-  node1:
+  frontend:
     build:
-      context: .
-      dockerfile: Dockerfile.node
+      context: ./frontend
+    container_name: dstms-frontend
+    environment:
+      VITE_BACKEND_URL: http://localhost:8080/ui
+    ports:
+      - "5173:5173"
     depends_on:
-      - server
+      - backend
     networks:
-      - topology
+      - dstms
 
-  node2:
+  node-1:
     build:
-      context: .
-      dockerfile: Dockerfile.node
+      context: ./nodes
+    environment:
+      NODE_ID: node-1
+      BACKEND_URL: http://backend:8080/nodes
     depends_on:
-      - server
+      - backend
     networks:
-      - topology
+      - dstms
 
-  node3:
+  node-2:
     build:
-      context: .
-      dockerfile: Dockerfile.node
+      context: ./nodes
+    environment:
+      NODE_ID: node-2
+      BACKEND_URL: http://backend:8080/nodes
     depends_on:
-      - server
+      - backend
     networks:
-      - topology
+      - dstms
+
+  node-3:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-3
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-4:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-4
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-5:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-5
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-6:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-6
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-7:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-7
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-8:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-8
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-9:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-9
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
+
+  node-10:
+    build:
+      context: ./nodes
+    environment:
+      NODE_ID: node-10
+      BACKEND_URL: http://backend:8080/nodes
+    depends_on:
+      - backend
+    networks:
+      - dstms
 
 networks:
-  topology:
+  dstms:
+    driver: bridge

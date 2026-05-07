@@ -1,0 +1,15 @@
+{
+  "name": "dynamic-serverless-topology-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dynamic Serverless Topology Management System workspace.",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix nodes && npm install --prefix frontend",
+    "test": "npm test --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "dev:backend": "npm start --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "compose:up": "docker compose up --build",
+    "compose:down": "docker compose down"
+  }
+}

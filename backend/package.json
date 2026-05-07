@@ -1,0 +1,15 @@
+{
+  "name": "dstms-backend",
+  "version": "1.0.0",
+  "description": "Backend coordinator for the Dynamic Serverless Topology Management System.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
